@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - UniAssist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #0ea5e9;
+            --accent: #22d3ee;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-light); color: var(--text-dark); }
+
+        /* Header (Standardized) */
+        header {
+            background: var(--primary);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; }
+        .logo span { color: var(--secondary); }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 25px; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: white; }
+
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+            padding: 100px 5% 60px;
+            text-align: center;
+            color: white;
+        }
+        .page-hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .page-hero p { color: #94a3b8; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* Sections */
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+        
+        .mission-section {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+        .mission-section h2 { color: var(--secondary); font-size: 2rem; margin-bottom: 20px; }
+        .mission-section p { font-size: 1.1rem; line-height: 1.8; color: #475569; max-width: 800px; margin: 0 auto; }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .tech-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            transition: 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .tech-card:hover { transform: translateY(-5px); border-color: var(--secondary); }
+        .tech-card i { font-size: 40px; color: var(--secondary); margin-bottom: 15px; }
+        .tech-card h3 { margin-bottom: 10px; }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .avatar {
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; color: white;
+        }
+        .team-member h3 { margin-bottom: 5px; }
+        .team-member p { color: #64748b; font-size: 14px; }
+
+        /* Footer */
+        footer { background: var(--primary); color: #64748b; text-align: center; padding: 30px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo"><i class="fas fa-graduation-cap"></i> Uni<span>Assist</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/login" style="background: var(--secondary); padding: 8px 20px; border-radius: 20px; color: white;">Login</a>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <h1>About UniAssist</h1>
+    <p>Bridging the gap between students and information using AI.</p>
+</div>
+
+<div class="container">
+    <div class="mission-section">
+        <h2>Our Mission</h2>
+        <p>UniAssist aims to democratize access to college information. We understand that administrative offices can be overwhelmed, and students often struggle to find simple answers regarding admissions, fees, and syllabus. Our AI-driven solution provides instant, accurate, and multilingual support 24/7, ensuring no student is left unheard.</p>
+    </div>
+
+    <div class="tech-grid">
+        <div class="tech-card">
+            <i class="fab fa-python"></i>
+            <h3>Python & Flask</h3>
+            <p>Robust backend framework for logic.</p>
+        </div>
+        <div class="tech-card">
+            <i class="fas fa-brain"></i>
+            <h3>AI & NLP</h3>
+            <p>Natural Language Processing for understanding queries.</p>
+        </div>
+        <div class="tech-card">
+            <i class="fas fa-language"></i>
+            <h3>Translation API</h3>
+            <p>Real-time multilingual support.</p>
+        </div>
+        <div class="tech-card">
+            <i class="fas fa-database"></i>
+            <h3>Data Analytics</h3>
+            <p>Analyzing student query trends.</p>
+        </div>
+    </div>
+
+    <div class="container" style="text-align: center;">
+        <h2 style="margin-bottom: 20px;">The Team</h2>
+        <p style="color: #64748b;">Built with passion by final year students.</p>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <h3>Team Lead</h3>
+                <p>Project Architecture & Backend Dev</p>
+            </div>
+            <div class="team-member">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <h3>Frontend Developer</h3>
+                <p>UI/UX Design & Implementation</p>
+            </div>
+            <div class="team-member">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <h3>Data Analyst</h3>
+                <p>Dataset Curation & AI Training</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2024 UniAssist. All rights reserved.
+</footer>
+
+</body>
+</html>

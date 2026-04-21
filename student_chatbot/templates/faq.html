@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - UniAssist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #0ea5e9;
+            --accent: #22d3ee;
+            --text-dark: #1e293b;
+            --bg-light: #f1f5f9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-light); }
+
+        /* Standard Header */
+        header { background: var(--primary); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .logo { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; }
+        .logo span { color: var(--secondary); }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 25px; font-weight: 500; }
+        nav a:hover { color: white; }
+
+        .page-hero { background: linear-gradient(135deg, var(--primary) 0%, #172554 100%); padding: 100px 5% 60px; text-align: center; color: white; }
+        .page-hero h1 { font-size: 3rem; margin-bottom: 15px; }
+
+        .faq-container { max-width: 800px; margin: -60px auto 60px; padding: 0 20px; }
+
+        .accordion-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .accordion-btn {
+            width: 100%; text-align: left; padding: 20px 25px;
+            background: none; border: none; font-size: 16px; font-weight: 600; color: var(--text-dark);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s;
+        }
+        .accordion-btn:hover { background: #f8fafc; }
+        .accordion-btn i { transition: transform 0.3s; }
+        .accordion-btn.active i { transform: rotate(180deg); color: var(--secondary); }
+        
+        .accordion-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;
+            background: #f8fafc; border-top: 1px solid #e2e8f0;
+        }
+        .accordion-content p { padding: 20px 25px; color: #64748b; line-height: 1.6; }
+
+        footer { background: var(--primary); color: #64748b; text-align: center; padding: 30px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo"><i class="fas fa-graduation-cap"></i> Uni<span>Assist</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/login" style="background: var(--secondary); padding: 8px 20px; border-radius: 20px; color: white;">Login</a>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <h1>FAQ</h1>
+    <p style="color: #94a3b8;">Frequently Asked Questions</p>
+</div>
+
+<div class="faq-container">
+    <div class="accordion-item">
+        <button class="accordion-btn">Is the UniAssist service free to use? <i class="fas fa-chevron-down"></i></button>
+        <div class="accordion-content">
+            <p>Yes, UniAssist is completely free for all students and parents. It is an initiative to help students access information easily.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-btn">How accurate is the information provided by the bot? <i class="fas fa-chevron-down"></i></button>
+        <div class="accordion-content">
+            <p>The bot is trained on verified data provided by the college administration. However, for critical financial decisions, we recommend cross-verifying with the official admin office.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-btn">Can I apply for admission directly through the chatbot? <i class="fas fa-chevron-down"></i></button>
+        <div class="accordion-content">
+            <p>Currently, the bot provides information and guidance. The actual application link redirects you to the official college portal for security purposes.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-btn">What languages does the chatbot support? <i class="fas fa-chevron-down"></i></button>
+        <div class="accordion-content">
+            <p>UniAssist currently supports English, Tamil, and Hindi. We are working on adding more regional languages soon.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-btn">Who do I contact for technical issues? <i class="fas fa-chevron-down"></i></button>
+        <div class="accordion-content">
+            <p>Please visit our Contact Us page or email support@uniassist.com. We typically respond within 24 hours.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2024 UniAssist. All rights reserved.
+</footer>
+
+<script>
+    // Simple Accordion Logic
+    const buttons = document.querySelectorAll('.accordion-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const content = btn.nextElementSibling;
+            const isActive = btn.classList.contains('active');
+
+            // Close all others
+            buttons.forEach(b => {
+                b.classList.remove('active');
+                b.nextElementSibling.style.maxHeight = null;
+            });
+
+            // Toggle current
+            if (!isActive) {
+                btn.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

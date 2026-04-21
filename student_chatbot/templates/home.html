@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniAssist - Your AI College Companion</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Advanced Theme & Variables --- */
+        :root {
+            --primary: #0f172a;
+            --secondary: #0ea5e9;
+            --accent: #22d3ee;
+            --accent-purple: #8b5cf6;
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --bg-light: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; scroll-behavior: smooth; }
+
+        /* --- Top Announcement Bar --- */
+        .announcement-bar {
+            background: linear-gradient(90deg, var(--primary), #172554);
+            color: var(--accent);
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .announcement-bar a { color: white; text-decoration: underline; margin-left: 10px; }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0; /* Adjusted by JS if announcement bar exists */
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .logo { font-size: 26px; font-weight: 800; color: var(--text-light); display: flex; align-items: center; gap: 10px; }
+        .logo span { background: linear-gradient(to right, var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        nav { display: flex; align-items: center; gap: 30px; }
+        nav a { text-decoration: none; color: #cbd5e1; font-weight: 500; transition: 0.3s; font-size: 15px; }
+        nav a:hover { color: var(--text-light); }
+        .btn-login { background: linear-gradient(135deg, var(--secondary), var(--accent)); color: white !important; padding: 10px 24px; border-radius: 50px; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4); }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 5% 80px;
+            overflow: hidden;
+        }
+        
+        /* Animated Background Shapes */
+        .hero-shape { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; animation: float 8s ease-in-out infinite; }
+        .shape-1 { width: 500px; height: 500px; background: var(--secondary); top: -100px; right: -100px; animation-delay: 0s; }
+        .shape-2 { width: 400px; height: 400px; background: var(--accent-purple); bottom: 50px; left: -100px; animation-delay: 2s; }
+        .shape-3 { width: 300px; height: 300px; background: var(--accent); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .hero-content { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 80px; flex-wrap: wrap; max-width: 1280px; width: 100%; }
+        
+        .hero-text { flex: 1; min-width: 320px; color: var(--text-light); }
+        .badge { display: inline-block; background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.3); color: var(--secondary); padding: 6px 16px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-text h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 25px; font-weight: 800; letter-spacing: -1px; }
+        .hero-text h1 span { background: linear-gradient(to right, var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { font-size: 1.2rem; color: #94a3b8; margin-bottom: 40px; line-height: 1.7; max-width: 520px; }
+        
+        .hero-btns { display: flex; gap: 20px; margin-bottom: 40px; }
+        .btn-primary {
+            padding: 16px 40px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4); }
+
+        .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.15); color: white; padding: 14px 40px; border-radius: 50px; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.3); }
+
+        /* Hero Image / Mockup */
+        .hero-image { flex: 1.2; min-width: 320px; position: relative; perspective: 1000px; }
+        .mockup-container {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s;
+        }
+        .mockup-container:hover { transform: rotateY(0deg) rotateX(0deg); }
+        
+        .mockup-header { display: flex; gap: 8px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f57; }
+        .dot-yellow { background: #febc2e; }
+        .dot-green { background: #28c840; }
+
+        .chat-preview { font-family: 'Inter', sans-serif; color: white; font-size: 15px; }
+        .chat-line { margin-bottom: 12px; padding: 12px 18px; border-radius: 18px; width: fit-content; max-width: 80%; line-height: 1.4; }
+        .user-line { background: linear-gradient(135deg, var(--secondary), var(--accent-purple)); margin-left: auto; border-bottom-right-radius: 4px; }
+        .bot-line { background: rgba(255,255,255,0.08); border-bottom-left-radius: 4px; }
+
+        /* --- Trust Strip --- */
+        .trust-strip {
+            padding: 40px 5%;
+            background: white;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .trust-container { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .trust-title { color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; font-weight: 600; }
+        .logos { display: flex; justify-content: center; align-items: center; gap: 50px; flex-wrap: wrap; opacity: 0.6; }
+        .logos span { font-size: 24px; font-weight: 700; color: #cbd5e1; }
+
+        /* --- Features Section --- */
+        .section-padded { padding: 100px 5%; background: var(--bg-light); }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; color: var(--text-dark); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #64748b; max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1280px; margin: 0 auto; }
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); border-color: #e2e8f0; box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+        .feature-card:hover::before { opacity: 1; }
+        
+        .icon-box { width: 60px; height: 60px; background: #eff6ff; color: var(--secondary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 25px; }
+        .feature-card h3 { color: var(--text-dark); margin-bottom: 15px; font-size: 1.3rem; font-weight: 600; }
+        .feature-card p { color: #64748b; line-height: 1.6; font-size: 0.95rem; }
+
+        /* --- Testimonials --- */
+        .testimonials { background: white; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1280px; margin: 0 auto; }
+        .testimonial-card { background: var(--bg-light); padding: 30px; border-radius: 20px; border: 1px solid #e2e8f0; }
+        .stars { color: #fbbf24; margin-bottom: 15px; }
+        .quote { font-style: italic; color: #475569; margin-bottom: 20px; line-height: 1.6; }
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        .user-avatar { width: 50px; height: 50px; background: linear-gradient(135deg, var(--secondary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .user-details h4 { color: var(--text-dark); font-size: 16px; }
+        .user-details p { color: #94a3b8; font-size: 13px; }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+            padding: 80px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+        .cta-section h2 { color: white; font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-section p { color: #cbd5e1; margin-bottom: 30px; }
+        
+        .newsletter-form { display: flex; gap: 0; max-width: 500px; margin: 0 auto; }
+        .newsletter-form input { flex: 1; padding: 18px 25px; border: none; border-radius: 50px 0 0 50px; font-size: 16px; outline: none; }
+        .newsletter-form button { background: var(--secondary); color: white; border: none; padding: 0 30px; border-radius: 0 50px 50px 0; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .newsletter-form button:hover { background: #0284c7; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary); color: #94a3b8; padding: 60px 5% 20px; }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; max-width: 1280px; margin: 0 auto 40px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 18px; }
+        .footer-col a { display: block; color: #94a3b8; text-decoration: none; margin-bottom: 12px; transition: 0.3s; }
+        .footer-col a:hover { color: var(--accent); padding-left: 5px; }
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-image { display: none; }
+            .mockup-container { transform: none; }
+            .newsletter-form { flex-direction: column; gap: 10px; }
+            .newsletter-form input, .newsletter-form button { border-radius: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <i class="fas fa-bullhorn"></i> Admissions 2024 are now OPEN! <a href="/login">Apply Now</a>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo"><i class="fas fa-graduation-cap"></i> Uni<span>Assist</span></div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="/login" class="btn-login">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="hero-shape shape-3"></div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="badge"><i class="fas fa-bolt"></i> AI-Powered Assistant</span>
+                <h1>Your Campus Guide, <br><span>Smarter & Faster.</span></h1>
+                <p>Navigate college life effortlessly. Get instant answers about admissions, courses, fees, and placements in English, Tamil, or Hindi. No queues, no waiting.</p>
+                <div class="hero-btns">
+                    <a href="/login" class="btn-primary"><i class="fas fa-comments"></i> Start Chatting Now</a>
+                    <a href="#demo" class="btn-secondary"><i class="fas fa-play-circle"></i> Watch Demo</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="mockup-container">
+                    <div class="mockup-header">
+                        <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
+                    </div>
+                    <div class="chat-preview">
+                        <div class="chat-line bot-line">👋 Hi! I am UniAssist. How can I help?</div>
+                        <div class="chat-line user-line">What is the last date for admission?</div>
+                        <div class="chat-line bot-line">The last date for UG admission is June 30th. Would you like to see the fee structure?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip">
+        <div class="trust-container">
+            <p class="trust-title">Trusted by students from top universities</p>
+            <div class="logos">
+                <span>ANNA UNIVERSITY</span>
+                <span>IIT MADRAS</span>
+                <span>DELHI UNIVERSITY</span>
+                <span>BITS PILANI</span>
+                <span>VIT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" style="background: white; padding: 60px 5%; box-shadow: 0 5px 20px rgba(0,0,0,0.03); display: flex; justify-content: space-around; flex-wrap: wrap;">
+        <div class="stat-item" style="text-align: center;">
+            <h2 style="font-size: 3rem; color: var(--secondary); margin-bottom: 5px;">24/7</h2>
+            <p style="color: #64748b; font-weight: 500;">Availability</p>
+        </div>
+        <div class="stat-item" style="text-align: center;">
+            <h2 style="font-size: 3rem; color: var(--secondary); margin-bottom: 5px;">3+</h2>
+            <p style="color: #64748b; font-weight: 500;">Languages</p>
+        </div>
+        <div class="stat-item" style="text-align: center;">
+            <h2 style="font-size: 3rem; color: var(--secondary); margin-bottom: 5px;">15k+</h2>
+            <p style="color: #64748b; font-weight: 500;">Queries Solved</p>
+        </div>
+        <div class="stat-item" style="text-align: center;">
+            <h2 style="font-size: 3rem; color: var(--secondary); margin-bottom: 5px;">4.9 <i class="fas fa-star" style="font-size: 1.5rem;"></i></h2>
+            <p style="color: #64748b; font-weight: 500;">User Rating</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padded">
+        <div class="section-title">
+            <h2>Why Students Love Us</h2>
+            <p>Designed to make your college journey smoother, smarter, and stress-free.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-globe"></i></div>
+                <h3>Multilingual Support</h3>
+                <p>Ask questions in English, Tamil, or Hindi. Our AI understands and responds in your preferred language instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                <h3>Instant Response</h3>
+                <p>No more waiting in long queues at the admin office. Get answers to admission queries in seconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                <h3>Verified Data</h3>
+                <p>Information provided is sourced directly from official college databases to ensure accuracy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-microphone"></i></div>
+                <h3>Voice Enabled</h3>
+                <p>Too lazy to type? Use the voice input feature to speak your questions and get answers hands-free.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Mobile Friendly</h3>
+                <p>Access the bot from any device—mobile, tablet, or desktop. The experience remains seamless.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-user-graduate"></i></div>
+                <h3>Placement Info</h3>
+                <p>Get details about upcoming campus drives, eligibility criteria, and company packages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section-padded testimonials">
+        <div class="section-title">
+            <h2>What Students Say</h2>
+            <p>Join thousands of happy students who simplified their admission process.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="quote">"I got my hostel details in seconds! The Tamil language support is a game changer for parents like mine who don't speak English well."</p>
+                <div class="user-info">
+                    <div class="user-avatar">R</div>
+                    <div class="user-details">
+                        <h4>Rahul M.</h4>
+                        <p>First Year Student</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="quote">"Saved me a trip to the college office. I found out about the scholarship deadline just in time. Highly recommended!"</p>
+                <div class="user-info">
+                    <div class="user-avatar">P</div>
+                    <div class="user-details">
+                        <h4>Priya S.</h4>
+                        <p>Engineering Aspirant</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p class="quote">"The interface is super smooth. It feels like chatting with a real person. Very helpful for placement queries."</p>
+                <div class="user-info">
+                    <div class="user-avatar">K</div>
+                    <div class="user-details">
+                        <h4>Karan B.</h4>
+                        <p>Final Year Student</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / CTA -->
+    <section id="contact" class="cta-section">
+        <div class="cta-content">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to get important admission alerts and college news directly to your inbox.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;"><i class="fas fa-graduation-cap"></i> Uni<span>Assist</span></div>
+                <p style="max-width: 280px; line-height: 1.6;">Empowering students with AI-driven support for a smoother academic journey.</p>
+            </div>
+            <!-- Inside home.html footer -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+                <a href="/faq">FAQ</a>
+            </div>
+ 
+
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 UniAssist College Chatbot. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--secondary);"></i> for Students.
+        </div>
+    </footer>
+
+</body>
+</html>

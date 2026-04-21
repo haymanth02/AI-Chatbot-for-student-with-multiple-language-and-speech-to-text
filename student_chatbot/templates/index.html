@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - UniAssist</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS Variables for Theme --- */
+        :root {
+            --primary: #0f172a;      /* Deep Navy */
+            --secondary: #0ea5e9;    /* Sky Blue */
+            --accent: #22d3ee;       /* Cyan */
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body { 
+            background: var(--bg-light);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 0 5%;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+        .logo { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--secondary); }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logout-btn:hover { background: rgba(255,255,255,0.2); }
+
+        /* --- Main Chat Layout --- */
+        .chat-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 900px;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- Settings Bar (Top) --- */
+        .settings-bar {
+            padding: 15px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8fafc;
+        }
+        .settings-bar label { font-weight: 600; color: var(--text-dark); font-size: 14px; }
+        
+        select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            color: var(--text-dark);
+            cursor: pointer;
+            outline: none;
+            transition: 0.3s;
+        }
+        select:focus { border-color: var(--secondary); }
+
+        /* --- Chat Box --- */
+        #chatbox {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #f8fafc;
+        }
+
+        /* --- Message Bubbles --- */
+        .user { 
+            text-align: right; 
+            align-self: flex-end;
+            max-width: 70%;
+        }
+        .user .msg-text {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 12px 18px;
+            border-radius: 20px 20px 0 20px;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(14, 165, 233, 0.2);
+        }
+
+        .bot { 
+            text-align: left; 
+            align-self: flex-start;
+            max-width: 70%;
+            display: flex;
+            gap: 10px;
+        }
+        .bot-avatar {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+        .bot .msg-content {
+            background: white;
+            color: var(--text-dark);
+            padding: 12px 18px;
+            border-radius: 0 20px 20px 20px;
+            display: inline-block;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* --- Input Area --- */
+        #inputArea {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        input { 
+            flex: 1; 
+            padding: 15px 25px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 50px;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--secondary); }
+
+        /* --- Buttons --- */
+        .btn-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            font-size: 18px;
+        }
+
+        .btn-mic {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .btn-mic:hover { background: #e2e8f0; color: var(--text-dark); }
+
+        .btn-send {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+        }
+        .btn-send:hover { background: #1e293b; transform: scale(1.05); }
+
+        /* Scrollbar */
+        #chatbox::-webkit-scrollbar { width: 6px; }
+        #chatbox::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fas fa-graduation-cap"></i> Uni<span>Assist</span></div>
+    <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</header>
+
+<div class="chat-wrapper">
+    <div class="chat-container">
+        
+        <div class="settings-bar">
+            <i class="fas fa-language" style="color: var(--secondary);"></i>
+            <label>Language:</label>
+            <select id="lang">
+                <option value="en">English</option>
+                <option value="ta">Tamil</option>
+                <option value="hi">Hindi</option>
+            </select>
+        </div>
+
+        <div id="chatbox">
+            <!-- Initial Bot Message -->
+            <div class="bot">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-content">
+                    <div class="msg-text">Hello! I am your college assistant. How can I help you today?</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="inputArea">
+            <input type="text" id="message" placeholder="Type your question here...">
+            <button class="btn-icon btn-mic" onclick="startMic()"><i class="fas fa-microphone"></i></button>
+            <button class="btn-icon btn-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let msg = document.getElementById("message").value;
+    let lang = document.getElementById("lang").value;
+    let chatbox = document.getElementById("chatbox");
+
+    if (msg.trim() === "") return;
+
+    // Add User Message
+    chatbox.innerHTML += `
+        <div class="user">
+            <div class="msg-text">${msg}</div>
+        </div>
+    `;
+
+    // Clear input
+    document.getElementById("message").value = "";
+    
+    // Scroll down
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ message: msg, lang: lang })
+    })
+    .then(res => res.json())
+    .then(data => {
+        // Add Bot Message
+        chatbox.innerHTML += `
+            <div class="bot">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-content">
+                    <div class="msg-text">${data.response}</div>
+                </div>
+            </div>
+        `;
+        chatbox.scrollTop = chatbox.scrollHeight;
+    });
+}
+
+// 🎤 MIC FUNCTION
+function startMic() {
+    let lang = document.getElementById("lang").value;
+    let recognition = new webkitSpeechRecognition();
+
+    if (lang === "ta") recognition.lang = "ta-IN";
+    else if (lang === "hi") recognition.lang = "hi-IN";
+    else recognition.lang = "en-US";
+
+    recognition.onresult = function(event) {
+        let text = event.results[0][0].transcript;
+        document.getElementById("message").value = text;
+        // Optional: Auto-send after speaking
+        // sendMessage(); 
+    };
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
